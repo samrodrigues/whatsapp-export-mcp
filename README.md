@@ -125,6 +125,11 @@ npm test        # end-to-end through an in-memory MCP client, synthetic chats on
 npm run build
 ```
 
+## Related
+
+- [`whatsapp-export-reader`](https://github.com/samrodrigues/whatsapp-export-reader): the parser this server uses, as a CLI and Node.js library.
+- [`whatsapp-export-skills`](https://github.com/samrodrigues/whatsapp-export-skills): a Claude skill for the same exports, with timelines and media sorting, no server needed.
+
 ## License
 
 MIT © Sam Rodrigues
