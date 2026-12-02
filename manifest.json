@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.2",
+  "name": "whatsapp-export-mcp",
+  "display_name": "WhatsApp Export",
+  "version": "0.1.1",
+  "description": "Read a WhatsApp chat export (.zip or .txt) locally: search messages, read by date, list voice messages and photos.",
+  "long_description": "Point Claude at the .zip you get from WhatsApp's Export chat and ask about the conversation: what was agreed, when someone said something, who sent the most voice messages, which photos are missing. Every message line carries its index, so answers can cite the exact message. iPhone and Android exports, including archives re-zipped by Windows. Runs on your machine and makes no network requests. Voice messages are listed, not transcribed.",
+  "author": {
+    "name": "Sam Rodrigues",
+    "url": "https://github.com/samrodrigues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samrodrigues/whatsapp-export-mcp"
+  },
+  "homepage": "https://github.com/samrodrigues/whatsapp-export-mcp",
+  "support": "https://github.com/samrodrigues/whatsapp-export-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/cli.js"]
+    }
+  },
+  "tools": [
+    { "name": "open_export", "description": "Summarise an export: participants, period, attachments. Call first." },
+    { "name": "get_messages", "description": "Read messages in order, between two dates and/or from one sender." },
+    { "name": "search_messages", "description": "Search the chat, ignoring case and accents." },
+    { "name": "list_attachments", "description": "List photos, voice messages and documents, present or missing." },
+    { "name": "chat_stats", "description": "Per-person message, voice-message and attachment counts." },
+    { "name": "save_attachment", "description": "Save one file from the export to disk." }
+  ],
+  "keywords": ["whatsapp", "whatsapp-export", "chat-export", "chat"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.17.0" }
+  }
+}

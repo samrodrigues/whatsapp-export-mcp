@@ -1,0 +1,30 @@
+# Attaches whatsapp-export-mcp.mcpb (the one-click Claude Desktop extension) to every GitHub release.
+name: mcpb
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the bundle to
+        required: true
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: scripts/build-mcpb.sh "$PWD/whatsapp-export-mcp.mcpb"
+      - run: gh release upload "$TAG" whatsapp-export-mcp.mcpb --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -25,7 +25,9 @@ Requires Node.js 18.17 or newer. No global install needed: clients start it with
 
 ### Claude Desktop
 
-Settings → Developer → Edit Config, then add to `claude_desktop_config.json`:
+**One click:** download [`whatsapp-export-mcp.mcpb`](https://github.com/samrodrigues/whatsapp-export-mcp/releases/latest/download/whatsapp-export-mcp.mcpb) and open it (or drag it onto Settings → Extensions), then click Install. Claude Desktop runs it with its own Node.js, so nothing else needs installing.
+
+**Or by hand:** Settings → Developer → Edit Config, then add to `claude_desktop_config.json`:
 
 ```json
 {
