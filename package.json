@@ -1,6 +1,6 @@
 {
   "name": "whatsapp-export-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.samrodrigues/whatsapp-export-mcp",
   "description": "MCP server that lets Claude, Cursor and other AI assistants read a WhatsApp chat export: search messages, read by date, list voice messages and photos, chat statistics. Runs locally.",
   "keywords": [

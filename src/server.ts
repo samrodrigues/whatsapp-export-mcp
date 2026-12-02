@@ -5,7 +5,7 @@ import { readMedia } from "whatsapp-export-reader";
 import { z } from "zod";
 import { attachments, loadChat, resolvePath, search, selectMessages, stats, summary } from "./chat-tools.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 const path = z.string().describe("Path to the WhatsApp export: the .zip from Export chat, or the .txt");
 const dateOrder = z
@@ -39,14 +39,14 @@ export function createServer(): McpServer {
     {
       title: "Read messages",
       description:
-        "Return messages in order, optionally between two dates and from one sender. Each line starts with #index so answers can cite the exact message. Page with offset and limit.",
+        "Return messages in chronological order, optionally between two dates and/or from one sender, one per line as `#index YYYY-MM-DD HH:MM Sender: text`. Use it to read a period in full; use search_messages to find a word. The first line says how many matched, so page with offset and limit until all are read.",
       inputSchema: {
         path,
         from_date: day.optional().describe("First day to include, YYYY-MM-DD"),
         to_date: day.optional().describe("Last day to include, YYYY-MM-DD"),
         sender: z.string().optional().describe("Only messages from this person (partial name, case and accents ignored)"),
-        offset: z.number().int().min(0).optional(),
-        limit: z.number().int().min(1).max(1000).optional().describe("Default 200"),
+        offset: z.number().int().min(0).optional().describe("Number of matching messages to skip, for paging. Default 0"),
+        limit: z.number().int().min(1).max(1000).optional().describe("Most messages to return. Default 200"),
         date_order: dateOrder,
       },
       annotations: readOnly,
@@ -61,12 +61,13 @@ export function createServer(): McpServer {
     "search_messages",
     {
       title: "Search messages",
-      description: "Find messages containing a word or phrase (case and accents ignored), optionally from one sender.",
+      description:
+        "Find messages whose text or attachment name contains a word or phrase, ignoring case and accents, optionally from one sender. Returns matches as `#index YYYY-MM-DD HH:MM Sender: text`; read the surrounding messages with get_messages on that date to see replies.",
       inputSchema: {
         path,
-        query: z.string().min(1),
-        sender: z.string().optional(),
-        limit: z.number().int().min(1).max(500).optional().describe("Default 50"),
+        query: z.string().min(1).describe("Word or phrase to look for, matched as a substring"),
+        sender: z.string().optional().describe("Only messages from this person (partial name, case and accents ignored)"),
+        limit: z.number().int().min(1).max(500).optional().describe("Most matches to return. Default 50"),
         date_order: dateOrder,
       },
       annotations: readOnly,
@@ -82,11 +83,14 @@ export function createServer(): McpServer {
     {
       title: "List attachments",
       description:
-        "List the photos, voice messages, videos, documents and other files the chat refers to, with who sent them, when, and whether the export contains them.",
+        "List the photos, voice messages, videos, documents and other files the chat refers to, with message index, time, sender, size, and whether the export contains the file. Use it before save_attachment to get exact file names.",
       inputSchema: {
         path,
-        kind: z.enum(["voice", "audio", "image", "video", "sticker", "document", "contact", "other"]).optional(),
-        limit: z.number().int().min(1).max(2000).optional().describe("Default 500"),
+        kind: z
+          .enum(["voice", "audio", "image", "video", "sticker", "document", "contact", "other"])
+          .optional()
+          .describe("Only this kind of file. voice = voice messages; audio = other audio files"),
+        limit: z.number().int().min(1).max(2000).optional().describe("Most attachments to return. Default 500"),
         date_order: dateOrder,
       },
       annotations: readOnly,
@@ -101,7 +105,8 @@ export function createServer(): McpServer {
     "chat_stats",
     {
       title: "Chat statistics",
-      description: "Messages, voice messages and other attachments per person, messages per month, and the busiest days.",
+      description:
+        "Count the chat's activity: messages, voice messages and other attachments per person, messages per month, and the five busiest days. WhatsApp notices are excluded. Use it for questions about who wrote how much or when the chat was most active; it returns counts only, never message text.",
       inputSchema: { path, date_order: dateOrder },
       annotations: readOnly,
     },
@@ -113,7 +118,7 @@ export function createServer(): McpServer {
     {
       title: "Save an attachment",
       description:
-        "Copy one file out of the export (a photo, a voice message .opus, a document) into a folder, by the name the chat uses for it. Returns the saved path.",
+        "Copy one file out of a .zip export (a photo, a voice message .opus, a document) into a folder on disk, by the exact name list_attachments gives. Overwrites a file of the same name in that folder. Returns the saved path, or an error if the export does not contain the file.",
       inputSchema: {
         path,
         name: z.string().describe("File name as listed by list_attachments"),
