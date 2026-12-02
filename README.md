@@ -1,6 +1,8 @@
 # whatsapp-export-mcp
 
-[![test](https://github.com/samrodrigues/whatsapp-export-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/samrodrigues/whatsapp-export-mcp/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![test](https://github.com/samrodrigues/whatsapp-export-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/samrodrigues/whatsapp-export-mcp/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![npm](https://img.shields.io/npm/v/whatsapp-export-mcp.svg)](https://www.npmjs.com/package/whatsapp-export-mcp)
+
+[![samrodrigues/whatsapp-export-mcp MCP server](https://glama.ai/mcp/servers/samrodrigues/whatsapp-export-mcp/badges/card.svg)](https://glama.ai/mcp/servers/samrodrigues/whatsapp-export-mcp)
 
 An [MCP](https://modelcontextprotocol.io) server that lets **Claude, Cursor and other AI assistants read a WhatsApp chat export**. Point it at the `.zip` you get from **Export chat** and ask questions about the conversation: what was agreed, when someone said something, who sent the most voice messages, which photos are missing.
 
