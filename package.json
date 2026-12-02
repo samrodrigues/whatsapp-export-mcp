@@ -1,0 +1,57 @@
+{
+  "name": "whatsapp-export-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.samrodrigues/whatsapp-export-mcp",
+  "description": "MCP server that lets Claude, Cursor and other AI assistants read a WhatsApp chat export: search messages, read by date, list voice messages and photos, chat statistics. Runs locally.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "whatsapp",
+    "whatsapp-export",
+    "whatsapp-chat",
+    "claude",
+    "cursor",
+    "chat-export"
+  ],
+  "homepage": "https://zap2doc.com/",
+  "bugs": {
+    "url": "https://github.com/samrodrigues/whatsapp-export-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samrodrigues/whatsapp-export-mcp.git"
+  },
+  "license": "MIT",
+  "author": "Sam Rodrigues",
+  "type": "module",
+  "bin": {
+    "whatsapp-export-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "whatsapp-export-reader": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/yazl": "^3.3.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yazl": "^3.3.1"
+  }
+}
